@@ -11,7 +11,7 @@ export function meta() {
   ]
 }
 
-const GYM_MEMBERSHIP_URL = 'https://momence.com/m/940479'
+const GYM_MEMBERSHIP_URL = 'https://momence.com/m/990265'
 const GYM_INDUCTION_URL =
   'https://momence.com/appointments/appointment-reservation/310814?boardId=259625&serviceId=374446&venueId=253871&staffId=397559'
 
