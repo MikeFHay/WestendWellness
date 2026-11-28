@@ -122,17 +122,17 @@ const sections: MembershipSection[] = [
           {
             name: '5 classes per month',
             price: 85,
-            path: '5-classes-including-Reformer-(excluding-gym)-per-month-Membership/990131',
+            path: '5-classes-including-Reformer-(excluding-gym)-per-month-Membership/927410',
           },
           {
             name: '10 classes per month',
             price: 145,
-            path: '10-Classes-including-Reformer-(excluding-gym)-per-month-Membership/990263',
+            path: '10-Classes-including-Reformer-(excluding-gym)-per-month-Membership/927409',
           },
           {
             name: '15 classes per month',
             price: 195,
-            path: '15-Classes-including-Reformer-(excluding-gym)-per-month-Membership/990264',
+            path: '15-Classes-including-Reformer-(excluding-gym)-per-month-Membership/927374',
           },
         ],
       },
