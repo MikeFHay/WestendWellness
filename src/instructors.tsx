@@ -3,6 +3,7 @@ import christine from './assets/instructors/christine.jpg'
 import evy from './assets/instructors/evy.jpg'
 import fede from './assets/instructors/fede.jpg'
 import fran from './assets/instructors/fran.jpg'
+import helen from './assets/instructors/helen.jpg'
 import helena from './assets/instructors/helena.jpg'
 import kirsty from './assets/instructors/kirsty.jpg'
 import sarah from './assets/instructors/sarah.jpg'
@@ -53,7 +54,7 @@ const instructors: Instructor[] = [
   {
     name: 'Evy',
     photo: evy,
-    photoPosition: 'object-[30%_center]',
+    photoPosition: 'object-[20%_center]',
     bio: [
       'Originally from Chicago, Evy is a yoga teacher and mobility coach currently based in Dundee, Scotland. In 2012, she completed her 200-hour teacher training in Power Vinyasa. Over the years, she has pursued certification in Restorative and Yin practices, with additional qualification as a Mobility Specialist. Currently, she is enrolled in a 300-hour teacher training, and believes deeply in the importance of ongoing study.',
       'As a teacher, she strives to provide an inclusive and supportive environment- a place for people to gather, move, breathe, expand, and explore together. Classes will stretch the mind and soften tension, while building strength and mobility in a considered manner. Evy guides practice with a heartfelt invitation for students to meet themselves and each other with curiosity and compassion.',
@@ -81,6 +82,16 @@ const instructors: Instructor[] = [
     ],
   },
   {
+    name: 'Helen',
+    photo: helen,
+    photoPosition: 'object-top',
+    bio: [
+      'Im Helen and im looking forward to welcoming you to a relaxed, friendly space where you can learn at your own pace. My goal is to help you build real strength, mobility, and confidence in how you move.',
+      'I fell in love with Pilates after using it to safely rebuild my strength during my own injury recovery. Discovering Reformer Pilates showed me just how accessible and effective good movement can be, and I’ve been sharing that with clients ever since.',
+      'I am an experienced instructor teaching Reformer and mat and currently completing my fully comprehensive BASI training across all Pilates apparatus. Whether you’re looking for a gentle, restorative session or a real challenge!, I’ll meet you where you’re at and help you feel your best.',
+    ],
+  },
+  {
     name: 'Helena',
     photo: helena,
     bio: [
@@ -105,7 +116,6 @@ const instructors: Instructor[] = [
   {
     name: 'Sarah',
     photo: sarah,
-    photoPosition: 'object-top',
     bio: [
       'Hi I’m Sarah !! 💋',
       'I’ve been teaching Pilates for the past year and I’m all about classes that make you feel strong and challenged.',
