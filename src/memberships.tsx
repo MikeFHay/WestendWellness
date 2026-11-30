@@ -19,8 +19,8 @@ interface Membership {
   usualPrice?: number
   // Short label shown above the name, e.g. which classes are included
   tag?: string
-  // Path under MEMBERSHIP_BASE_URL
-  path: string
+  // Path under MEMBERSHIP_BASE_URL. Omit for deals that have ended, which are shown crossed out
+  path?: string
 }
 
 interface MembershipGroup {
@@ -43,59 +43,9 @@ const sections: MembershipSection[] = [
     id: 'early-bird',
     title: 'Early bird deals!',
     description:
-      'For a limited time only, discounted memberships for our first customers! Early Bird memberships come with a free guest pass every quarter, so you can bring a friend to your classes.',
+      'For a limited time only, discounted memberships for our first customers!',
     priceSuffix: '/month',
     groups: [
-      {
-        memberships: [
-          {
-            tag: 'All classes',
-            name: '5 classes per month',
-            price: 69,
-            usualPrice: 85,
-            path: 'Early-Bird-Membership-5-Classes-including-Reformer-(excluding-gym)-per-month/990131',
-          },
-          {
-            tag: 'All classes',
-            name: '10 classes per month',
-            price: 115,
-            usualPrice: 145,
-            path: 'Early-Bird-Membership-10-Classes-including-Reformer-(excluding-gym)-per-month/990263',
-          },
-          {
-            tag: 'All classes',
-            name: '15 classes per month',
-            price: 155,
-            usualPrice: 195,
-            path: 'Early-Bird-Membership-15-classes-including-Reformer-(excluding-gym)-per-month/990264',
-          },
-        ],
-      },
-      {
-        memberships: [
-          {
-            tag: 'Non-reformer',
-            name: '5 classes per month',
-            price: 44,
-            usualPrice: 55,
-            path: 'Early-Bird-5-classes-per-month-(excludes-Reformer-classes-%26-gym)-Membership/978442',
-          },
-          {
-            tag: 'Non-reformer',
-            name: '10 classes per month',
-            price: 84,
-            usualPrice: 105,
-            path: 'Early-Bird-10-classes-per-month-(excludes-Reformer-classes-%26-gym)-Membership/978438',
-          },
-          {
-            tag: 'Non-reformer',
-            name: '15 classes per month',
-            price: 95,
-            usualPrice: 120,
-            path: 'Early-Bird-Membership-15-Classes-per-month-(excluding-Reformer-and-gym)/940477',
-          },
-        ]
-      },
       {
         memberships: [
           {
@@ -112,7 +62,7 @@ const sections: MembershipSection[] = [
   {
     id: 'monthly',
     title: 'Monthly membership',
-    description: 'A set number of classes every month. These are the undiscounted prices, see the Early Bird deals above!',
+    description: 'A set number of classes every month.',
     priceSuffix: '/month',
     groups: [
       {
@@ -228,27 +178,34 @@ function MembershipCard({
   membership: Membership
   priceSuffix?: string
 }) {
+  const ended = !path
+  const strike = ended ? 'line-through' : ''
   return (
-    <li className="bg-white rounded-2xl border border-[#5F6446]/20 shadow-sm p-6 flex flex-col transition-shadow hover:shadow-md">
+    <li
+      className={`bg-white rounded-2xl border border-[#5F6446]/20 shadow-sm p-6 flex flex-col ${ended ? 'opacity-60' : 'transition-shadow hover:shadow-md'}`}
+    >
+      {ended && <span className="sr-only">No longer available: </span>}
       {tag && (
-        <p className="text-xs font-semibold uppercase tracking-wide text-[#5F6446]/80 mb-1">{tag}</p>
+        <p className={`text-xs font-semibold uppercase tracking-wide text-[#5F6446]/80 mb-1 ${strike}`}>{tag}</p>
       )}
-      <h4 className="text-xl font-semibold text-[#5F6446]">{name}</h4>
-      <p className="mt-4 mb-6 flex items-baseline gap-2">
+      <h4 className={`text-xl font-semibold text-[#5F6446] ${strike}`}>{name}</h4>
+      <p className={`mt-4 flex items-baseline gap-2 ${ended ? '' : 'mb-6'}`}>
         {usualPrice && (
           <span className="text-gray-500 line-through">
             <span className="sr-only">Usually </span>£{usualPrice}
           </span>
         )}
-        <span className="text-3xl font-semibold">£{price}</span>
-        {priceSuffix && <span className="text-gray-600">{priceSuffix}</span>}
+        <span className={`text-3xl font-semibold ${strike}`}>£{price}</span>
+        {priceSuffix && <span className={`text-gray-600 ${strike}`}>{priceSuffix}</span>}
       </p>
-      <ExternalLink
-        to={`${MEMBERSHIP_BASE_URL}/${path}`}
-        className="mt-auto inline-block self-start rounded-full bg-[#5F6446] px-5 py-2 font-semibold text-white transition-colors hover:bg-[#4b4f37] text-box-trim supports-text-box:py-3.5"
-      >
-        Buy now
-      </ExternalLink>
+      {path && (
+        <ExternalLink
+          to={`${MEMBERSHIP_BASE_URL}/${path}`}
+          className="mt-auto inline-block self-start rounded-full bg-[#5F6446] px-5 py-2 font-semibold text-white transition-colors hover:bg-[#4b4f37] text-box-trim supports-text-box:py-3.5"
+        >
+          Buy now
+        </ExternalLink>
+      )}
     </li>
   )
 }
@@ -276,7 +233,7 @@ export default function Memberships() {
                   <ul className={`grid gap-6 sm:grid-cols-2 lg:grid-cols-4 ${group.title ? 'mt-4' : ''}`}>
                     {group.memberships.map((membership) => (
                       <MembershipCard
-                        key={membership.path}
+                        key={`${membership.tag} ${membership.name}`}
                         membership={membership}
                         priceSuffix={priceSuffix}
                       />

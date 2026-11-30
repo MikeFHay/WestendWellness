@@ -129,19 +129,6 @@ const sections: FaqSection[] = [
         ),
       },
       {
-        question: 'Is there an early bird offer?',
-        answer: (
-          <p>
-            Yes – our{' '}
-            <Link viewTransition to="/memberships#early-bird" className={linkClassName}>
-              early bird members
-            </Link>{' '}
-            get 20% off their membership for their first 12 months. Please note this offer ends on
-            November 30th or when all places are taken, whichever is first.
-          </p>
-        ),
-      },
-      {
         question: 'What if I need to cancel a class?',
         answer: (
           <p>
