@@ -272,7 +272,7 @@ export default function FAQ() {
                     {question}
                     <span
                       aria-hidden="true"
-                      className="shrink-0 text-2xl leading-none text-[#5F6446] transition-transform group-open:rotate-45"
+                      className="shrink-0 text-2xl leading-none text-box-trim select-none text-[#5F6446] transition-transform group-open:rotate-45"
                     >
                       +
                     </span>
