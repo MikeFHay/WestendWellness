@@ -12,12 +12,9 @@ export function meta() {
   ];
 }
 
-const MOMENCE_URL = "https://momence.com/u/westend-wellness-iidzU6";
 const GIFT_CARD_URL = "https://momence.com/gcc/310814";
 
 const linkClassName = "text-[#5F6446] underline";
-const buttonClassName =
-  "inline-block rounded-full bg-[#5F6446] px-5 py-2 font-semibold text-white transition-colors hover:bg-[#4b4f37] text-box-trim supports-text-box:py-3.5";
 
 export default function Gifts() {
   return (
