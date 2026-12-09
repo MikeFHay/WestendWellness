@@ -154,7 +154,11 @@ const sections: FaqSection[] = [
         answer: (
           <p>
             Yes, these can be purchased online and you can choose a custom value. They make great
-            gifts for family and friends.
+            gifts for family and friends. See{' '}
+            <Link viewTransition to="/gifts" className={linkClassName}>
+              gifts
+            </Link>{' '}
+            for details.
           </p>
         ),
       },

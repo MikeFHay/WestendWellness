@@ -7,4 +7,5 @@ export default [
   route('memberships', './memberships.tsx'),
   route('services', './services.tsx'),
   route('faq', './faq.tsx'),
+  route('gifts', './gifts.tsx'),
 ] satisfies RouteConfig
