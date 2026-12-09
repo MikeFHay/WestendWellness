@@ -46,6 +46,15 @@ const photos = [
 export default function WestEndWellness() {
   return (
     <div className="bg-[#f8f7f3] text-gray-900">
+      <aside aria-label="Announcement" className="bg-[#e9e7dc] px-6 py-3 text-center text-[#5F6446] font-semibold text-sm md:text-base">
+        Intensive Reformer training course running Feb 8th–26th! Only 5 spots left!{" "}
+        <ExternalLink
+          to="https://momence.com/Pointe-Ahead-Pilates-/STOTT-PILATES%C2%AE-Intensive-Reformer-(WESTEND-WELLNESS-DUNDEE)/147609659"
+          className="underline underline-offset-2 whitespace-nowrap hover:opacity-80"
+        >
+          Book now
+        </ExternalLink>
+      </aside>
       {/* Hero Section */}
       <section className="relative bg-[#5F6446] py-5 px-6 text-center text-white">
         <h1 className="text-4xl font-semibold mb-4 animate-fade-in-down justify-center">
