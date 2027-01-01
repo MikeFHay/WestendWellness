@@ -40,26 +40,6 @@ interface MembershipSection {
 
 const sections: MembershipSection[] = [
   {
-    id: 'early-bird',
-    title: 'Early bird deals!',
-    description:
-      'For a limited time only, discounted memberships for our first customers!',
-    priceSuffix: '/month',
-    groups: [
-      {
-        memberships: [
-          {
-            tag: 'Gym access',
-            name: 'Unlimited gym access',
-            price: 32,
-            usualPrice: 40,
-            path: 'Early-Bird-Gym-Only-Membership/990265',
-          }
-        ]
-      }
-    ],
-  },
-  {
     id: 'monthly',
     title: 'Monthly membership',
     description: 'A set number of classes every month.',
